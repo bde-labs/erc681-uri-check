@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "erc681-uri-check"
+version = "0.1.0"
+description = "Offline validator for ERC-681 Ethereum payment and contract-call URIs with exact integer math and EIP-55 checksums."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+keywords = ["ethereum", "erc-681", "eip-55", "uri", "validator", "linter", "cli"]
+
+[project.scripts]
+erc681-uri-check = "erc681_uri_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/erc681-uri-check"
+Repository = "https://github.com/bde-labs/erc681-uri-check"
+Issues = "https://github.com/bde-labs/erc681-uri-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["erc681_uri_check*"]
