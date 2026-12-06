@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t . -v
+python3 -B -m erc681_uri_check samples/clean.txt > /dev/null
+python3 -B -m erc681_uri_check --json samples/clean.txt > /dev/null
+python3 -B -m erc681_uri_check samples/warnings.txt > /dev/null
+status=0
+python3 -B -m erc681_uri_check samples/failing.txt > /dev/null || status=$?
+[ "$status" -eq 1 ]
+status=0
+python3 -B -m erc681_uri_check --bogus > /dev/null 2>&1 || status=$?
+[ "$status" -eq 2 ]
+[ -z "$(find . \( -name __pycache__ -o -name '*.pyc' \) -print)" ]
+echo "check: OK"
