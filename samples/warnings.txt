@@ -1,0 +1,4 @@
+# Synthetic ERC-681 URIs with warnings only (exit 0)
+ethereum:0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed?value=1e18
+ethereum:0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed@1?gas=21000&gasLimit=2.1e4
+ethereum:0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed.eth@1?value=1e15
